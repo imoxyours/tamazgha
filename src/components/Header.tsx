@@ -7,7 +7,10 @@ import Subtitle from "./Subtitle";
 import { t } from "@/lib/utils";
 import { u } from "@/i18n/ui";
 import { getLocale } from "@/lib/locale";
-const links = [["/", "nav_home"], ["/culture", "nav_culture"], ["/places", "nav_places"], ["/articles", "nav_articles"], ["/gallery", "nav_gallery"], ["/soon", "nav_soon"]] as const;
+const links = [
+  ["/", "nav_home"], ["/culture", "nav_culture"], ["/places", "nav_places"], ["/articles", "nav_articles"],
+  ["/gallery", "nav_gallery"], ["/community", "nav_community"], ["/share", "nav_share"],
+] as const;
 export default async function Header() {
   const l = await getLocale();
   const items = links.map(([href, key]) => ({ href, label: t(key, l) }));
@@ -18,7 +21,7 @@ export default async function Header() {
           <span className="tifinagh text-2xl text-[#E3B04B]">ⵜⴰⵎⴰⵣⵖⴰ</span>
           <Subtitle l={l} className="text-base text-[#EBCB9B]" />
         </Link>
-        <NavLinks items={items} className="hidden items-center gap-2 md:flex" />
+        <NavLinks items={items} className="hidden items-center gap-1 lg:flex" />
         <div className="flex items-center gap-3">
           <LangSwitch />
           <MobileMenu items={items} openLabel={u("menu", l)} closeLabel={u("close_menu", l)} />

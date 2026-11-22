@@ -11,7 +11,7 @@ export default function MobileMenu({ items, openLabel, closeLabel }: { items: Na
   const close = () => ref.current?.close();
   return (
     <>
-      <button type="button" onClick={open} aria-haspopup="dialog" aria-label={openLabel} className="btn-outline btn-icon md:hidden">
+      <button type="button" onClick={open} aria-haspopup="dialog" aria-label={openLabel} className="btn-outline btn-icon lg:hidden">
         <Menu size={24} aria-hidden />
       </button>
       <dialog

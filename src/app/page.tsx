@@ -19,7 +19,7 @@ export default async function Home() {
           <p data-hero className="mx-auto mb-8 max-w-[60ch] text-lg text-[#EFE6D4]">{t("hero_text", l)}</p>
           <div data-hero className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/places" className="btn-gold">{t("cta_places", l)}</Link>
-            <Link href="/soon" className="btn-gold">{t("nav_share", l)}</Link>
+            <Link href="/share" className="btn-gold">{t("nav_share", l)}</Link>
           </div>
         </div>
       </section>
