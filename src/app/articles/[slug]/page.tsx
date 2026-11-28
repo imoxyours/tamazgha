@@ -8,8 +8,9 @@ import ReadingProgress from "@/components/ReadingProgress";
 import ShareButtons from "@/components/ShareButtons";
 import { getArticle, getArticles } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
+import { SITE_URL } from "@/lib/site";
 import { countWords, publishedLabel, readingTime } from "@/lib/time";
-import { t } from "@/lib/utils";
+import { t, imgSrc } from "@/lib/utils";
 import seed from "@/data/articles.json";
 import pages from "@/data/article-pages.json";
 import sourcesData from "@/data/article-sources.json";
@@ -32,6 +33,8 @@ const L = {
   liked: "هل أعجبك هذا المقال؟", likedText: "تابع القراءة واكتشف مقالات أخرى عن الثقافة الأمازيغية.", discover: "اكتشف مقالات أخرى",
   newTab: "(يفتح في تبويب جديد)",
 };
+const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
+const ld = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
 function richText(r: ArticlePage): string {
   return [
     r.story,
@@ -67,8 +70,18 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         { id: "sources", title: L.sources }, { id: "faq", title: L.faq },
       ]
     : [];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.excerpt,
+    image: abs(imgSrc(image)),
+    url: `${SITE_URL}/articles/${a.slug}`,
+    ...(published ? { datePublished: published } : {}),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(jsonLd) }} />
       <ReadingProgress />
       <article dir="rtl" lang="ar" className="mx-auto max-w-[720px] px-4 pb-16 pt-12">
         <Breadcrumb items={[{ label: t("nav_home", l), href: "/" }, { label: t("articles_title", l), href: "/articles" }, { label: a.title }]} />

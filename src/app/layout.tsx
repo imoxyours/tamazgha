@@ -15,10 +15,25 @@ const tifinagh = Noto_Sans_Tifinagh({ subsets: ["tifinagh"], weight: "400", vari
 export async function generateMetadata(): Promise<Metadata> {
   const l = await getLocale(), p = await getPath();
   const loc = (c: string) => (c === "ar" ? p : `/${c}${p === "/" ? "" : p}`);
+  const title = `${t("site", l)} | ${t("tagline", l)}`;
+  const description = t("hero_text", l);
   return {
     metadataBase: new URL(SITE_URL),
-    title: `${t("site", l)} | ${t("tagline", l)}`, description: t("hero_text", l), alternates: { canonical: loc(l), ...(p.startsWith("/admin") ? {} : { languages: { ar: loc("ar"), fr: loc("fr"), en: loc("en"), "x-default": loc("ar") } }) },
-    openGraph: { siteName: "Tamazgha", locale: { ar: "ar_MA", fr: "fr_FR", en: "en_US" }[l], type: "website", images: ["/og.png"] },
+    title,
+    description,
+    alternates: {
+      canonical: loc(l),
+      types: { "application/rss+xml": "/rss.xml" },
+      ...(p.startsWith("/admin") ? {} : { languages: { ar: loc("ar"), fr: loc("fr"), en: loc("en"), "x-default": loc("ar") } }),
+    },
+    openGraph: {
+      siteName: "Tamazgha",
+      title,
+      description,
+      locale: { ar: "ar_MA", fr: "fr_FR", en: "en_US" }[l],
+      type: "website",
+      images: ["/og.png"],
+    },
   };
 }
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
