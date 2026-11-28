@@ -16,6 +16,10 @@ export default async function Footer() {
       <p className="mb-2 text-base">{t("footer_rights", l)}</p>
       <p className="mb-6 text-base">{t("footer_made", l)}</p>
       <ul className="flex flex-wrap justify-center gap-x-6 text-base">
+        <li><Link href="/about" className={legal}>{t("footer_about", l)}</Link></li>
+        <li><Link href="/methodology" className={legal}>{t("footer_methodology", l)}</Link></li>
+        <li><Link href="/sources" className={legal}>{t("footer_sources", l)}</Link></li>
+        <li><Link href="/glossary" className={legal}>{t("footer_glossary", l)}</Link></li>
         <li><Link href="/privacy" className={legal}>{t("privacy", l)}</Link></li>
         <li><Link href="/terms" className={legal}>{t("terms", l)}</Link></li>
         <li><Link href="/contact" className={legal}>{t("nav_contact", l)}</Link></li>

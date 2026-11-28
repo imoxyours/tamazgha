@@ -7,6 +7,7 @@ import { siteUrl } from "@/lib/seo";
 const STATIC_PATHS = [
   "/", "/places", "/articles", "/gallery", "/culture", "/community", "/share", "/contact",
   "/privacy", "/terms",
+  "/about", "/methodology", "/sources", "/glossary",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
