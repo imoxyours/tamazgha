@@ -20,6 +20,7 @@ export default async function Home() {
           <div data-hero className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/places" className="btn-gold">{t("cta_places", l)}</Link>
             <Link href="/share" className="btn-gold">{t("nav_share", l)}</Link>
+            <Link href="/community" className="btn-gold">{t("nav_community", l)}</Link>
           </div>
         </div>
       </section>

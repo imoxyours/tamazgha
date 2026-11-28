@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 import { put } from "@vercel/blob";
 
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 export type UploadErrorCode = "empty" | "type" | "size" | "config" | "failed";
@@ -35,13 +35,13 @@ function sniff(b: Uint8Array): string | null {
 
 export async function uploadImage(file: File | null | undefined, folder = "community"): Promise<string> {
   if (!file || file.size === 0) throw new UploadError("empty", "الصورة مطلوبة.");
-  if (file.size > MAX_IMAGE_BYTES) throw new UploadError("size", "حجم الصورة يجب ألا يتجاوز 5MB.");
+  if (file.size > MAX_IMAGE_BYTES) throw new UploadError("size", "حجم الصورة يجب ألا يتجاوز 4MB.");
 
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) throw new UploadError("config", "رفع الصور غير مفعّل حاليا.");
 
   const bytes = new Uint8Array(await file.arrayBuffer());
-  if (bytes.length > MAX_IMAGE_BYTES) throw new UploadError("size", "حجم الصورة يجب ألا يتجاوز 5MB.");
+  if (bytes.length > MAX_IMAGE_BYTES) throw new UploadError("size", "حجم الصورة يجب ألا يتجاوز 4MB.");
 
   // نتحقق من محتوى الملف الفعلي، ولا نثق بنوع الملف الذي يرسله المتصفح
   const type = sniff(bytes);

@@ -9,7 +9,6 @@ import { LocaleProvider } from "@/components/LocaleProvider";
 import { getLocale, getPath } from "@/lib/locale";
 import { SITE_URL } from "@/lib/site";
 import { t } from "@/lib/utils";
-import { u } from "@/i18n/ui";
 import "./globals.css";
 const arabic = Noto_Naskh_Arabic({ subsets: ["arabic"], variable: "--font-arabic", display: "swap", preload: true });
 const tifinagh = Noto_Sans_Tifinagh({ subsets: ["tifinagh"], weight: "400", variable: "--font-tifinagh", display: "swap", preload: false });
@@ -28,7 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={l} dir={l === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
       <body className={`${arabic.variable} ${tifinagh.variable}`} suppressHydrationWarning>
         <LocaleProvider value={l}>
-          <a href="#main" className="skip-link">{u("skip_to_content", l)}</a>
+          <a href="#main" className="skip-link">انتقل إلى المحتوى الرئيسي</a>
           <Header />
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer />
