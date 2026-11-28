@@ -1,16 +1,23 @@
 import type { MetadataRoute } from "next";
-import { getArticles, getPlaces } from "@/lib/content";
+import places from "@/data/places.json";
+import articles from "@/data/articles.json";
 import culture from "@/data/culture.json";
-import { SITE_URL } from "@/lib/site";
-export const revalidate = 3600;
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = SITE_URL;
-  const fixed = ["", "/culture", "/places", "/articles", "/gallery", "/privacy", "/terms"].map((p) => ({ url: base + p }));
-  const [a, p] = await Promise.all([getArticles(), getPlaces()]);
-  return [
-    ...fixed,
-    ...culture.map((c) => ({ url: `${base}/culture/${c.slug}` })),
-    ...a.map((x) => ({ url: `${base}/articles/${x.slug}` })),
-    ...p.map((x) => ({ url: `${base}/places/${x.id}` })),
+import { siteUrl } from "@/lib/seo";
+
+const STATIC_PATHS = [
+  "/", "/places", "/articles", "/gallery", "/culture", "/community", "/share", "/contact",
+  "/privacy", "/terms",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = siteUrl();
+  const paths = [
+    ...STATIC_PATHS,
+    ...culture.map((c) => `/culture/${c.slug}`),
+    ...places.map((p) => `/places/${p.slug}`),
+    ...articles.map((a) => `/articles/${a.slug}`),
   ];
+  return Array.from(new Set(paths)).map((path) => ({
+    url: path === "/" ? `${base}/` : `${base}${path}`,
+  }));
 }
