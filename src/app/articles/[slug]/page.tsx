@@ -4,9 +4,10 @@ import Link from "@/components/LocLink";
 import ArticleCard from "@/components/ArticleCard";
 import Breadcrumb from "@/components/Breadcrumb";
 import CultureImage from "@/components/CultureImage";
+import PlaceCard from "@/components/PlaceCard";
 import ReadingProgress from "@/components/ReadingProgress";
 import ShareButtons from "@/components/ShareButtons";
-import { getArticle, getArticles } from "@/lib/content";
+import { getArticle, getArticles, getPlaces } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
 import { SITE_URL } from "@/lib/site";
 import { countWords, publishedLabel, readingTime } from "@/lib/time";
@@ -29,7 +30,7 @@ const SLUG_IMAGE: Record<string, string> = { "silver-tiznit": "article-silver.we
 const L = {
   toc: "فهرس المحتويات", dyk: "هل تعلم؟", learn: "ماذا ستتعلم من هذا المقال؟", visit: "ماذا ترى إذا زرت المكان؟",
   tip: "نصيحة للزائر", conclusion: "خاتمة", sources: "المصادر الموثوقة", faq: "أسئلة شائعة",
-  read: "وقت القراءة", similar: "مقالات مشابهة", all: "عرض كل المقالات",
+  read: "وقت القراءة", similar: "مقالات مشابهة", all: "عرض كل المقالات", relatedPlaces: "أماكن مرتبطة",
   liked: "هل أعجبك هذا المقال؟", likedText: "تابع القراءة واكتشف مقالات أخرى عن الثقافة الأمازيغية.", discover: "اكتشف مقالات أخرى",
   newTab: "(يفتح في تبويب جديد)",
 };
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ArticleView({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const l = await getLocale();
-  const [a, all] = await Promise.all([getArticle(slug), getArticles()]);
+  const [a, all, placesAll] = await Promise.all([getArticle(slug), getArticles(), getPlaces()]);
   if (!a) notFound();
   const rich = RICH[slug];
   const seedItem = SEED.find((x) => x.slug === slug);
@@ -63,6 +64,8 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
     .filter((x) => x.slug !== slug)
     .sort((x, y) => Number(y.region === a.region) - Number(x.region === a.region))
     .slice(0, 3);
+  // أول 3 أماكن من نفس جهة المقال بترتيب places.json
+  const relatedPlaces = placesAll.filter((p) => p.region === a.region).slice(0, 3);
   const toc = rich
     ? [
         ...rich.sections.map((s) => ({ id: s.id, title: s.title })),
@@ -168,6 +171,12 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
             <h2 id="similar" className="mb-4 text-2xl">{L.similar}</h2>
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{similar.map((x) => <ArticleCard key={x.slug} a={x} />)}</ul>
             <div className="mt-6"><Link href="/articles" className="btn-ghost">{L.all}</Link></div>
+          </div>
+        )}
+        {relatedPlaces.length > 0 && (
+          <div className="mb-16">
+            <h2 id="related-places" className="mb-4 text-2xl">{L.relatedPlaces}</h2>
+            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{relatedPlaces.map((x) => <PlaceCard key={x.slug} p={x} />)}</ul>
           </div>
         )}
         <div className="flex flex-col items-center gap-4 rounded-xl border border-line bg-surface p-8 text-center">

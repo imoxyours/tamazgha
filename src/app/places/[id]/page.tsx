@@ -3,11 +3,12 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { CalendarDays, Eye, Lightbulb, Route, type LucideIcon } from "lucide-react";
 import Link from "@/components/LocLink";
+import ArticleCard from "@/components/ArticleCard";
 import Breadcrumb from "@/components/Breadcrumb";
 import CultureImage from "@/components/CultureImage";
 import PlaceCard from "@/components/PlaceCard";
 import PlaceMapDialog from "@/components/PlaceMapDialog";
-import { getPlace, getPlaces, TBD } from "@/lib/content";
+import { getArticles, getPlace, getPlaces, TBD } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
 import { SITE_URL } from "@/lib/site";
 import { u } from "@/i18n/ui";
@@ -58,10 +59,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function PlacePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const l = await getLocale();
-  const [p, all] = await Promise.all([getPlace(id), getPlaces()]);
+  const [p, all, articles] = await Promise.all([getPlace(id), getPlaces(), getArticles()]);
   if (!p) notFound();
   const photos = Array.from({ length: 4 }, (_, i) => p.images[i] ?? (i === 0 ? `${p.slug}.webp` : `${p.slug}-${i + 1}.webp`));
+  // أول مكانين من نفس الجهة بترتيب places.json، بدون المكان الحالي
   const related = all.filter((x) => x.slug !== p.slug && x.region === p.region).slice(0, 2);
+  // أول 3 مقالات من نفس الجهة بترتيب articles.json
+  const relatedArticles = articles.filter((a) => a.region === p.region).slice(0, 3);
 
   const g = GUIDE[p.slug];
   const see = g?.see?.length ? g.see : [TBD];
@@ -154,8 +158,15 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
 
         {related.length > 0 && (
           <section aria-labelledby="related" className="mb-16">
-            <h2 id="related" className="mb-4 text-2xl">{u("related_places", l)}</h2>
+            <h2 id="related" className="mb-4 text-2xl">أماكن أخرى في نفس الجهة</h2>
             <ul className="mt-8 grid gap-6 sm:grid-cols-2">{related.map((x) => <PlaceCard key={x.slug} p={x} />)}</ul>
+          </section>
+        )}
+
+        {relatedArticles.length > 0 && (
+          <section aria-labelledby="related-articles" className="mb-16">
+            <h2 id="related-articles" className="mb-4 text-2xl">مقالات مرتبطة</h2>
+            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{relatedArticles.map((x) => <ArticleCard key={x.slug} a={x} />)}</ul>
           </section>
         )}
 
