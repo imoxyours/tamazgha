@@ -7,6 +7,7 @@ import ArticleCard from "@/components/ArticleCard";
 import Breadcrumb from "@/components/Breadcrumb";
 import CultureImage from "@/components/CultureImage";
 import ImageLightbox from "@/components/ImageLightbox";
+import NearbyPlaces from "@/components/NearbyPlaces";
 import PlaceCard from "@/components/PlaceCard";
 import PlaceMapDialog from "@/components/PlaceMapDialog";
 import ShareButtons from "@/components/ShareButtons";
@@ -174,6 +175,8 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
             <ul className="mt-8 grid gap-6 sm:grid-cols-2">{related.map((x) => <PlaceCard key={x.slug} p={x} />)}</ul>
           </section>
         )}
+
+        <NearbyPlaces current={p} places={all} excludeIds={related.map((x) => x.id)} />
 
         {relatedArticles.length > 0 && (
           <section aria-labelledby="related-articles" className="mb-16">
