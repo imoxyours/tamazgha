@@ -20,6 +20,7 @@ export default async function Footer() {
         <li><Link href="/methodology" className={legal}>{t("footer_methodology", l)}</Link></li>
         <li><Link href="/sources" className={legal}>{t("footer_sources", l)}</Link></li>
         <li><Link href="/glossary" className={legal}>{t("footer_glossary", l)}</Link></li>
+        <li><Link href="/favorites" className={legal}>المفضلة</Link></li>
         <li><Link href="/privacy" className={legal}>{t("privacy", l)}</Link></li>
         <li><Link href="/terms" className={legal}>{t("terms", l)}</Link></li>
         <li><Link href="/contact" className={legal}>{t("nav_contact", l)}</Link></li>

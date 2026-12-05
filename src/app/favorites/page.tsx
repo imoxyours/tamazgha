@@ -5,6 +5,7 @@ import { getArticles, getPlaces } from "@/lib/content";
 export const metadata: Metadata = {
   title: "المفضلة | تامزغا",
   description: "الأماكن والمقالات التي حفظتها في المفضلة.",
+  robots: { index: false, follow: true },
 };
 
 export default async function FavoritesPage() {
