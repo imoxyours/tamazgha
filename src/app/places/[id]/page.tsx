@@ -123,7 +123,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           <ul className="mt-8 grid gap-6 sm:grid-cols-2">
             {photos.map((src, i) => (
               <li key={i} className="overflow-hidden rounded-xl">
-                <ImageLightbox src={imgSrc(src)} alt={`${p.nameAr} ${i + 1}`}>
+                <ImageLightbox src={imgSrc(src)} alt={`${p.nameAr} ${i + 1}`} caption={p.nameAr}>
                   <CultureImage src={imgSrc(src)} alt={`${p.nameAr} ${i + 1}`} />
                 </ImageLightbox>
               </li>
@@ -182,7 +182,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
         </section>
 
         <section aria-labelledby="share-place" className="mb-16 flex flex-col items-center text-center">
-          <h2 id="share-place" className="mb-3 text-base text-muted">شارك المكان</h2>
+          <h2 id="share-place" className="mb-3 text-base text-muted">{u("share_title_place", l)}</h2>
           <ShareButtons title={p.nameAr} url={`${siteUrl()}/places/${p.slug}`} />
         </section>
 

@@ -13,6 +13,7 @@ import { getLocale } from "@/lib/locale";
 import { siteUrl } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { countWords, publishedLabel, readingTime } from "@/lib/time";
+import { u } from "@/i18n/ui";
 import { t, imgSrc } from "@/lib/utils";
 import seed from "@/data/articles.json";
 import pages from "@/data/article-pages.json";
@@ -34,7 +35,6 @@ const L = {
   tip: "نصيحة للزائر", conclusion: "خاتمة", sources: "المصادر الموثوقة", faq: "أسئلة شائعة",
   read: "وقت القراءة", similar: "مقالات مشابهة", all: "عرض كل المقالات", relatedPlaces: "أماكن مرتبطة",
   liked: "هل أعجبك هذا المقال؟", likedText: "تابع القراءة واكتشف مقالات أخرى عن الثقافة الأمازيغية.", discover: "اكتشف مقالات أخرى",
-  share: "شارك المقال",
   newTab: "(يفتح في تبويب جديد)",
 };
 const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
@@ -191,7 +191,7 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         </div>
 
         <div className="mt-8 flex flex-col items-center text-center">
-          <h2 className="mb-3 text-base text-muted">{L.share}</h2>
+          <h2 className="mb-3 text-base text-muted">{u("share_title_article", l)}</h2>
           <ShareButtons title={a.title} url={`${siteUrl()}/articles/${a.slug}`} />
         </div>
       </section>
