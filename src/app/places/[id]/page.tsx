@@ -8,8 +8,10 @@ import Breadcrumb from "@/components/Breadcrumb";
 import CultureImage from "@/components/CultureImage";
 import PlaceCard from "@/components/PlaceCard";
 import PlaceMapDialog from "@/components/PlaceMapDialog";
+import ShareButtons from "@/components/ShareButtons";
 import { getArticles, getPlace, getPlaces, TBD } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
+import { siteUrl } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { u } from "@/i18n/ui";
 import { t, imgSrc, regionLabel } from "@/lib/utils";
@@ -174,6 +176,11 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           <h2 id="cta" className="text-2xl">{u("liked_place", l)}</h2>
           <p className="text-lg text-muted">{u("liked_place_text", l)}</p>
           <Link href="/places" className="btn-gold">{u("discover_places", l)}</Link>
+        </section>
+
+        <section aria-labelledby="share-place" className="mb-16 flex flex-col items-center text-center">
+          <h2 id="share-place" className="mb-3 text-base text-muted">شارك المكان</h2>
+          <ShareButtons title={p.nameAr} url={`${siteUrl()}/places/${p.slug}`} />
         </section>
 
         <Link href="/places" className="btn-outline">{t("back", l)}</Link>

@@ -9,6 +9,7 @@ import ReadingProgress from "@/components/ReadingProgress";
 import ShareButtons from "@/components/ShareButtons";
 import { getArticle, getArticles, getPlaces } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
+import { siteUrl } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { countWords, publishedLabel, readingTime } from "@/lib/time";
 import { t, imgSrc } from "@/lib/utils";
@@ -32,6 +33,7 @@ const L = {
   tip: "نصيحة للزائر", conclusion: "خاتمة", sources: "المصادر الموثوقة", faq: "أسئلة شائعة",
   read: "وقت القراءة", similar: "مقالات مشابهة", all: "عرض كل المقالات", relatedPlaces: "أماكن مرتبطة",
   liked: "هل أعجبك هذا المقال؟", likedText: "تابع القراءة واكتشف مقالات أخرى عن الثقافة الأمازيغية.", discover: "اكتشف مقالات أخرى",
+  share: "شارك المقال",
   newTab: "(يفتح في تبويب جديد)",
 };
 const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
@@ -161,8 +163,6 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         ) : (
           <p className="mb-16 text-lg">{a.body}</p>
         )}
-
-        <div className="border-t border-line pt-8"><ShareButtons title={a.title} /></div>
       </article>
 
       <section dir="rtl" lang="ar" aria-labelledby="similar" className="mx-auto max-w-[1200px] px-4 pb-16">
@@ -183,6 +183,11 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
           <h2 className="text-2xl">{L.liked}</h2>
           <p className="text-lg text-muted">{L.likedText}</p>
           <Link href="/articles" className="btn-gold">{L.discover}</Link>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center text-center">
+          <h2 className="mb-3 text-base text-muted">{L.share}</h2>
+          <ShareButtons title={a.title} url={`${siteUrl()}/articles/${a.slug}`} />
         </div>
       </section>
     </>
