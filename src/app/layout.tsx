@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
 import CookieBanner from "@/components/CookieBanner";
-import BackToTop from "@/components/BackToTop";
+import FloatingActions from "@/components/FloatingActions";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { getLocale, getPath } from "@/lib/locale";
 import { SITE_URL } from "@/lib/site";
@@ -48,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer />
           <Motion />
           <CookieBanner />
-          <BackToTop />
+          <FloatingActions />
         </LocaleProvider>
       </body>
     </html>
