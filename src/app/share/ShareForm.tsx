@@ -4,6 +4,7 @@ import type { ChangeEvent, FormEvent } from "react";
 import { submitPost, type ShareState } from "./actions";
 import { useLocale } from "@/components/LocaleProvider";
 import { regionLabel } from "@/lib/utils";
+import { u } from "@/i18n/ui";
 
 // يجب أن يطابق MAX_IMAGE_BYTES في src/lib/blob.ts
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -55,6 +56,7 @@ export default function ShareForm({ regions }: { regions: string[] }) {
   const [s, action, pending] = useActionState(submitPost, null as ShareState);
   const inputRef = useRef<HTMLInputElement>(null);
   const [clientError, setClientError] = useState<string | null>(null);
+  const [fileName, setFileName] = useState("");
   const serverError = s && !s.ok && s.error ? tx[s.error] : null;
   const errorText = clientError ?? serverError;
 
@@ -63,8 +65,10 @@ export default function ShareForm({ regions }: { regions: string[] }) {
     const file = e.target.files?.[0];
     if (file && file.size > MAX_IMAGE_BYTES) {
       e.target.value = "";
+      setFileName("");
       setClientError(tx.image_size);
     } else {
+      setFileName(file ? file.name : "");
       setClientError(null);
     }
   }
@@ -77,7 +81,7 @@ export default function ShareForm({ regions }: { regions: string[] }) {
   }
 
   return (
-    <form action={action} onSubmit={onSubmit} className="flex flex-col gap-4">
+    <form action={action} onSubmit={onSubmit} onReset={() => setFileName("")} className="flex flex-col gap-4">
       <label htmlFor="name">{tx.name}</label>
       <input id="name" name="name" maxLength={60} defaultValue={s?.v?.name} className={field} required autoComplete="name" />
 
@@ -96,16 +100,23 @@ export default function ShareForm({ regions }: { regions: string[] }) {
       </select>
 
       <label htmlFor="image">{tx.image}</label>
-      <input
-        ref={inputRef}
-        id="image"
-        name="image"
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        onChange={onFileChange}
-        className={field}
-        aria-describedby="image-hint"
-      />
+      {/* حقل الملف الأصلي مخفي بصريا (يبقى قابلا للتركيز بالكيبورد)، وزر اللغة الحالية يفتحه عبر label. نصا «Choose File» و«No file chosen» من المتصفح لا يظهران */}
+      <div className="flex flex-wrap items-center gap-3">
+        <input
+          ref={inputRef}
+          id="image"
+          name="image"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={onFileChange}
+          className="peer sr-only"
+          aria-describedby="image-hint"
+        />
+        <label htmlFor="image" className="btn-outline cursor-pointer peer-focus-visible:ring-4 peer-focus-visible:ring-[#D9951F]/70">
+          {u("share_choose_image", l)}
+        </label>
+        <span aria-live="polite" className="break-all text-base text-muted">{fileName || u("share_no_file", l)}</span>
+      </div>
       <p id="image-hint" className="text-base text-muted">{tx.imageHint}</p>
 
       {/* honeypot: يجب أن يبقى فارغا */}

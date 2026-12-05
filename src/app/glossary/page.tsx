@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/LocLink";
 import Breadcrumb from "@/components/Breadcrumb";
 import { getLocale } from "@/lib/locale";
+import { u } from "@/i18n/ui";
 import { t } from "@/lib/utils";
 import places from "@/data/places.json";
 
@@ -31,6 +32,11 @@ export default async function GlossaryPage() {
   return (
     <div dir="rtl" lang="ar" className="mx-auto max-w-[720px] px-4 py-16">
       <Breadcrumb items={[{ label: t("nav_home", l), href: "/" }, { label: "معجم أمازيغي" }]} />
+      {l !== "ar" && (
+        <div dir="ltr" className="mb-6 rounded-xl border border-[#D9951F] bg-[#FAF5EA] p-2 text-center text-sm text-[#2E2418]">
+          {u("content_in_arabic", l)}
+        </div>
+      )}
       <h1 className="mb-4 text-[40px] leading-tight">معجم أمازيغي</h1>
       <p className="mb-16 text-lg text-muted">هذا المعجم يضم الكلمات الواردة في الموقع فقط، وسيتم تحديثه قريبا.</p>
 

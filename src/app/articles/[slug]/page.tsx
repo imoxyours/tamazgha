@@ -55,6 +55,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ArticleView({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const l = await getLocale();
+  // اتجاه العنوان المترجم فقط (شارك المقال)، أما المحتوى العربي فيبقى rtl
+  const dir = l === "ar" ? "rtl" : "ltr";
   const [a, all, placesAll] = await Promise.all([getArticle(slug), getArticles(), getPlaces()]);
   if (!a) notFound();
   const rich = RICH[slug];
@@ -91,6 +93,11 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
       <ReadingProgress />
       <article dir="rtl" lang="ar" className="mx-auto max-w-[720px] px-4 pb-16 pt-12">
         <Breadcrumb items={[{ label: t("nav_home", l), href: "/" }, { label: t("articles_title", l), href: "/articles" }, { label: a.title }]} />
+        {l !== "ar" && (
+          <div dir="ltr" className="mb-6 rounded-xl border border-[#D9951F] bg-[#FAF5EA] p-2 text-center text-sm text-[#2E2418]">
+            {u("content_in_arabic", l)}
+          </div>
+        )}
         <h1 className="mb-4 text-[40px] leading-tight">{a.title}</h1>
         <p className="mb-6 flex flex-wrap gap-x-6 gap-y-1 text-base text-muted">
           {published && <span>{publishedLabel(published)}</span>}
@@ -191,7 +198,7 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         </div>
 
         <div className="mt-8 flex flex-col items-center text-center">
-          <h2 className="mb-3 text-base text-muted">{u("share_title_article", l)}</h2>
+          <h2 dir={dir} className="mb-3 text-base text-muted">{u("share_title_article", l)}</h2>
           <ShareButtons title={a.title} url={`${siteUrl()}/articles/${a.slug}`} />
         </div>
       </section>

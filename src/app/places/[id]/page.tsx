@@ -62,6 +62,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function PlacePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const l = await getLocale();
+  // اتجاه العناوين المترجمة فقط، أما المحتوى العربي فيبقى rtl
+  const dir = l === "ar" ? "rtl" : "ltr";
   const [p, all, articles] = await Promise.all([getPlace(id), getPlaces(), getArticles()]);
   if (!p) notFound();
   const photos = Array.from({ length: 4 }, (_, i) => p.images[i] ?? (i === 0 ? `${p.slug}.webp` : `${p.slug}-${i + 1}.webp`));
@@ -104,6 +106,11 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(jsonLd) }} />
       <article dir="rtl" lang="ar" className="mx-auto max-w-[1200px] px-4 py-16">
         <Breadcrumb items={[{ label: t("nav_home", l), href: "/" }, { label: t("nav_places", l), href: "/places" }, { label: p.nameAr }]} />
+        {l !== "ar" && (
+          <div dir="ltr" className="mb-6 rounded-xl border border-[#D9951F] bg-[#FAF5EA] p-2 text-center text-sm text-[#2E2418]">
+            {u("content_in_arabic", l)}
+          </div>
+        )}
         <header className="mb-16 max-w-[720px]">
           <p className="mb-2 text-base text-clay">{regionLabel(p.region, l)}</p>
           <h1 className="mb-4 text-[40px]">
@@ -119,7 +126,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
         </header>
 
         <section aria-labelledby="gallery" className="mb-16">
-          <h2 id="gallery" className="mb-4 text-2xl">{u("gallery", l)}</h2>
+          <h2 id="gallery" dir={dir} className="mb-4 text-2xl">{u("gallery", l)}</h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2">
             {photos.map((src, i) => (
               <li key={i} className="overflow-hidden rounded-xl">
@@ -132,7 +139,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
         </section>
 
         <section aria-labelledby="practical" className="mb-16">
-          <h2 id="practical" className="mb-4 text-2xl">{u("place_info", l)}</h2>
+          <h2 id="practical" dir={dir} className="mb-4 text-2xl">{u("place_info", l)}</h2>
           <nav aria-label={u("place_info", l)} className="mb-6 flex flex-wrap gap-3">
             {sections.map(({ id: sid, title, icon: Icon }) => (
               <a key={sid} href={`#${sid}`} className="btn-outline">
@@ -176,13 +183,13 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
         )}
 
         <section aria-labelledby="cta" className="mb-16 flex flex-col items-center gap-4 rounded-xl border border-line bg-surface p-8 text-center">
-          <h2 id="cta" className="text-2xl">{u("liked_place", l)}</h2>
+          <h2 id="cta" dir={dir} className="text-2xl">{u("liked_place", l)}</h2>
           <p className="text-lg text-muted">{u("liked_place_text", l)}</p>
           <Link href="/places" className="btn-gold">{u("discover_places", l)}</Link>
         </section>
 
         <section aria-labelledby="share-place" className="mb-16 flex flex-col items-center text-center">
-          <h2 id="share-place" className="mb-3 text-base text-muted">{u("share_title_place", l)}</h2>
+          <h2 id="share-place" dir={dir} className="mb-3 text-base text-muted">{u("share_title_place", l)}</h2>
           <ShareButtons title={p.nameAr} url={`${siteUrl()}/places/${p.slug}`} />
         </section>
 

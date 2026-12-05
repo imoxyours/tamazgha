@@ -126,7 +126,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
           <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-4"
             onClick={(e) => { if (e.target === e.currentTarget) setOpenId(null); }}>
             <div className="flex w-full max-w-[1100px] items-center justify-between">
-              <p className="text-base text-[#EFE6D4]" aria-live="polite">{idx >= 0 ? `${idx + 1} / ${nav.length}` : ""}</p>
+              <p dir="ltr" className="text-base text-[#EFE6D4]" aria-live="polite">{idx >= 0 ? `${idx + 1} / ${nav.length}` : ""}</p>
               <button type="button" onClick={() => setOpenId(null)} aria-label={tx.close} className="btn-outline">
                 <X size={20} aria-hidden /> {tx.close}
               </button>

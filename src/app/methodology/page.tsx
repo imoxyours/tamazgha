@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/LocLink";
 import Breadcrumb from "@/components/Breadcrumb";
 import { getLocale } from "@/lib/locale";
+import { u } from "@/i18n/ui";
 import { t } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -14,6 +15,11 @@ export default async function MethodologyPage() {
   return (
     <div dir="rtl" lang="ar" className="mx-auto max-w-[720px] px-4 py-16">
       <Breadcrumb items={[{ label: t("nav_home", l), href: "/" }, { label: "منهجية التوثيق" }]} />
+      {l !== "ar" && (
+        <div dir="ltr" className="mb-6 rounded-xl border border-[#D9951F] bg-[#FAF5EA] p-2 text-center text-sm text-[#2E2418]">
+          {u("content_in_arabic", l)}
+        </div>
+      )}
       <h1 className="mb-8 text-[40px] leading-tight">منهجية التوثيق</h1>
 
       <section aria-labelledby="articles" className="mb-16">
