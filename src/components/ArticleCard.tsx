@@ -1,6 +1,7 @@
 "use client";
 import Link from "./LocLink";
 import CultureImage from "./CultureImage";
+import FavoriteButton from "./FavoriteButton";
 import { t, regionLabel } from "@/lib/utils";
 import { countWords, readingTime } from "@/lib/time";
 import { useLocale } from "./LocaleProvider";
@@ -18,7 +19,10 @@ export default function ArticleCard({ a }: { a: Article }) {
   const words = fullText ? countWords(fullText) : 0;
   const minutes = words > 0 ? readingTime(words) : null;
   return (
-    <li className="card flex flex-col overflow-hidden">
+    <li className="card relative flex flex-col overflow-hidden">
+      <div className="absolute right-4 top-4 z-10">
+        <FavoriteButton kind="article" slug={a.slug} title={a.title} />
+      </div>
       <CultureImage src={`/assets/${image}`} alt={a.title} />
       <div className="flex flex-1 flex-col p-6">
         <p className="mb-2 text-base text-clay">{regionLabel(a.region, l)}</p>
