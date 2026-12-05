@@ -2,12 +2,21 @@ import Link from "@/components/LocLink";
 import Subtitle from "@/components/Subtitle";
 import HeroBackground from "@/components/HeroBackground";
 import CultureImage from "@/components/CultureImage";
+import DiscoverRandom from "@/components/DiscoverRandom";
+import { getArticles, getPlaces, type Article, type Place } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
 import themes from "@/data/themes.json";
 import { u } from "@/i18n/ui";
 import { t } from "@/lib/utils";
 export default async function Home() {
   const l = await getLocale();
+  let places: Place[] = [];
+  let articles: Article[] = [];
+  try {
+    [places, articles] = await Promise.all([getPlaces(), getArticles()]);
+  } catch {
+    // إن تعذر تحميل البيانات نُخفي قسم الاكتشاف، ولا تتعطل الرئيسية
+  }
   return (
     <>
       <section className="relative isolate flex min-h-[70vh] items-center justify-center overflow-hidden px-4 py-16 text-center">
@@ -24,6 +33,13 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {(places.length > 0 || articles.length > 0) && (
+        <div className="mx-auto max-w-[1200px] px-4 pt-16">
+          <DiscoverRandom places={places} articles={articles} />
+        </div>
+      )}
+
       <div className="mx-auto max-w-[1200px] px-4">
         <section aria-labelledby="themes" className="py-16">
           <h2 id="themes" data-reveal className="mb-4 text-2xl">{t("themes", l)}</h2>
