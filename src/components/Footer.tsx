@@ -1,5 +1,6 @@
 import Link from "./LocLink";
 import { t } from "@/lib/utils";
+import { u } from "@/i18n/ui";
 import { getLocale } from "@/lib/locale";
 const link = "text-[#E3B04B] underline underline-offset-4 hover:text-[#EBCB9B]";
 const legal = "inline-flex min-h-11 items-center text-[#EFE6D4] underline underline-offset-4 hover:text-[#E3B04B]";
@@ -20,7 +21,7 @@ export default async function Footer() {
         <li><Link href="/methodology" className={legal}>{t("footer_methodology", l)}</Link></li>
         <li><Link href="/sources" className={legal}>{t("footer_sources", l)}</Link></li>
         <li><Link href="/glossary" className={legal}>{t("footer_glossary", l)}</Link></li>
-        <li><Link href="/favorites" className={legal}>المفضلة</Link></li>
+        <li><Link href="/favorites" className={legal}>{u("footer_favorites", l)}</Link></li>
         <li><Link href="/privacy" className={legal}>{t("privacy", l)}</Link></li>
         <li><Link href="/terms" className={legal}>{t("terms", l)}</Link></li>
         <li><Link href="/contact" className={legal}>{t("nav_contact", l)}</Link></li>

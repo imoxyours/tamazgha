@@ -36,7 +36,10 @@ export default async function Home() {
 
       {(places.length > 0 || articles.length > 0) && (
         <div className="mx-auto max-w-[1200px] px-4 pt-16">
-          <DiscoverRandom places={places} articles={articles} />
+          <DiscoverRandom
+            placeIds={places.map((p) => p.id)}
+            articleSlugs={articles.map((a) => a.slug)}
+          />
         </div>
       )}
 

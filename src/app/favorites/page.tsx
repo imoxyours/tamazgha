@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import FavoritesList from "@/components/FavoritesList";
 import { getArticles, getPlaces } from "@/lib/content";
+import { getLocale } from "@/lib/locale";
+import { u } from "@/i18n/ui";
+import { t } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "المفضلة | تامزغا",
-  description: "الأماكن والمقالات التي حفظتها في المفضلة.",
-  robots: { index: false, follow: true },
-};
+// generateMetadata بدل metadata الثابت، لأنه يستطيع قراءة اللغة. robots من 10هـ محفوظ
+export async function generateMetadata(): Promise<Metadata> {
+  const l = await getLocale();
+  return {
+    title: `${u("favorites_title", l)} | ${t("site", l)}`,
+    description: u("favorites_desc", l),
+    robots: { index: false, follow: true },
+  };
+}
 
 export default async function FavoritesPage() {
   const [placesAll, articlesAll] = await Promise.all([getPlaces(), getArticles()]);
