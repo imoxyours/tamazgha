@@ -6,6 +6,7 @@ import Link from "@/components/LocLink";
 import ArticleCard from "@/components/ArticleCard";
 import Breadcrumb from "@/components/Breadcrumb";
 import CultureImage from "@/components/CultureImage";
+import ImageLightbox from "@/components/ImageLightbox";
 import PlaceCard from "@/components/PlaceCard";
 import PlaceMapDialog from "@/components/PlaceMapDialog";
 import ShareButtons from "@/components/ShareButtons";
@@ -122,7 +123,9 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           <ul className="mt-8 grid gap-6 sm:grid-cols-2">
             {photos.map((src, i) => (
               <li key={i} className="overflow-hidden rounded-xl">
-                <CultureImage src={imgSrc(src)} alt={`${p.nameAr} ${i + 1}`} />
+                <ImageLightbox src={imgSrc(src)} alt={`${p.nameAr} ${i + 1}`}>
+                  <CultureImage src={imgSrc(src)} alt={`${p.nameAr} ${i + 1}`} />
+                </ImageLightbox>
               </li>
             ))}
           </ul>

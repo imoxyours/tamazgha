@@ -4,6 +4,7 @@ import Link from "@/components/LocLink";
 import ArticleCard from "@/components/ArticleCard";
 import Breadcrumb from "@/components/Breadcrumb";
 import CultureImage from "@/components/CultureImage";
+import ImageLightbox from "@/components/ImageLightbox";
 import PlaceCard from "@/components/PlaceCard";
 import ReadingProgress from "@/components/ReadingProgress";
 import ShareButtons from "@/components/ShareButtons";
@@ -95,7 +96,11 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
           {published && <span>{publishedLabel(published)}</span>}
           <span>{L.read}: {readingTime(words)}</span>
         </p>
-        <div className="mb-8 overflow-hidden rounded-xl"><CultureImage src={`/assets/${image}`} alt={a.title} /></div>
+        <div className="mb-8 overflow-hidden rounded-xl">
+          <ImageLightbox src={`/assets/${image}`} alt={a.title}>
+            <CultureImage src={`/assets/${image}`} alt={a.title} />
+          </ImageLightbox>
+        </div>
 
         {rich ? (
           <>
