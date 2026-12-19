@@ -1,7 +1,12 @@
+"use client";
 import Link from "./LocLink";
+import { useLocale } from "./LocaleProvider";
+import { u } from "@/i18n/ui";
+
 export default function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
+  const l = useLocale();
   return (
-    <nav aria-label="Breadcrumb" className="mb-6 text-base text-muted">
+    <nav aria-label={u("breadcrumb_label", l)} className="mb-6 text-base text-muted">
       <ol className="flex flex-wrap items-center gap-x-2">
         {items.map((it, i) => (
           <li key={i} className="flex items-center gap-2">

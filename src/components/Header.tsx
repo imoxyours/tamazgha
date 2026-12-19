@@ -16,7 +16,7 @@ export default async function Header() {
   const items = links.map(([href, key]) => ({ href, label: t(key, l) }));
   return (
     <StickyHeader>
-      <nav className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 text-[#EFE6D4]" aria-label="Main">
+      <nav className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 text-[#EFE6D4]" aria-label={u("main_nav_label", l)}>
         <Link href="/" className="flex flex-col leading-tight">
           <span className="tifinagh text-2xl text-[#E3B04B]">ⵜⴰⵎⴰⵣⵖⴰ</span>
           <Subtitle l={l} className="text-base text-[#EBCB9B]" />

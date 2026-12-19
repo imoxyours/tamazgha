@@ -53,7 +53,7 @@ export default async function Culture() {
               <p className="tifinagh mb-2 text-2xl text-primary" aria-hidden>{x.tifinagh}</p>
               <h2 className="mb-2 text-2xl">{x.title}</h2>
               <p className="mb-6 text-base text-muted">{x.summary}</p>
-              <Link href={`/culture/${x.slug}`} className="btn-gold">{u("explore", l)}</Link>
+              <Link href={`/culture/${x.slug}`} className="btn-gold" aria-label={`${u("explore", l)}: ${x.title}`}>{u("explore", l)}</Link>
             </div>
           </li>
         ))}

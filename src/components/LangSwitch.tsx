@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useLocale } from "./LocaleProvider";
+import { u } from "@/i18n/ui";
 const langs = [["ar", "العربية"], ["fr", "Français"], ["en", "English"]] as const;
 export default function LangSwitch() {
   const pathname = usePathname();
@@ -8,7 +9,7 @@ export default function LangSwitch() {
   const base = pathname.replace(/^\/(fr|en)(?=\/|$)/, "") || "/";
   const href = (c: string) => (c === "ar" ? base : `/${c}${base === "/" ? "" : base}`);
   return (
-    <ul className="flex gap-1" aria-label="Language">
+    <ul className="flex gap-1" aria-label={u("language_label", activeLang)}>
       {langs.map(([c, name]) => (
         <li key={c}>
           <a

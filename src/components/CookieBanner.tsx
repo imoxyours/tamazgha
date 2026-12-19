@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Script from "next/script";
 import Link from "./LocLink";
 import { t } from "@/lib/utils";
+import { u } from "@/i18n/ui";
 import { useLocale } from "./LocaleProvider";
 const domain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 export default function CookieBanner() {
@@ -14,7 +15,7 @@ export default function CookieBanner() {
     <>
       {c === "yes" && domain && <Script defer data-domain={domain} src="https://plausible.io/js/script.js" />}
       {c === null && (
-        <div role="region" aria-label="Cookies" className="card fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-[600px] flex-wrap items-center justify-between gap-4 p-4">
+        <div role="region" aria-label={u("cookie_label", l)} className="card fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-[600px] flex-wrap items-center justify-between gap-4 p-4">
           <p className="text-base">{t("cookie_text", l)} <Link href="/privacy" className="underline underline-offset-4">{t("privacy", l)}</Link></p>
           <div className="flex gap-3">
             <button type="button" className="btn-gold" onClick={() => set("yes")}>{t("cookie_yes", l)}</button>
