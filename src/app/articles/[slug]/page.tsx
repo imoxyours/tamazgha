@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ExternalLink } from "lucide-react";
 import Link from "@/components/LocLink";
 import ArticleCard from "@/components/ArticleCard";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -31,12 +32,12 @@ const RICH = pages as unknown as Record<string, ArticlePage>;
 const SOURCES = sourcesData as unknown as Record<string, Source[]>;
 const SEED = seed as { slug: string; publishedAt?: string; image?: string }[];
 const SLUG_IMAGE: Record<string, string> = { "silver-tiznit": "article-silver.webp" };
+const TBD = "سيتم تحديثه قريبا";
 const L = {
   toc: "فهرس المحتويات", dyk: "هل تعلم؟", learn: "ماذا ستتعلم من هذا المقال؟", visit: "ماذا ترى إذا زرت المكان؟",
   tip: "نصيحة للزائر", conclusion: "خاتمة", sources: "المصادر الموثوقة", faq: "أسئلة شائعة",
   read: "وقت القراءة", similar: "مقالات مشابهة", all: "عرض كل المقالات", relatedPlaces: "أماكن مرتبطة",
   liked: "هل أعجبك هذا المقال؟", likedText: "تابع القراءة واكتشف مقالات أخرى عن الثقافة الأمازيغية.", discover: "اكتشف مقالات أخرى",
-  newTab: "(يفتح في تبويب جديد)",
 };
 const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
 const ld = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
@@ -151,17 +152,38 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
             </section>
             <section id="sources" aria-labelledby="sources-h" className="mb-16 scroll-mt-24">
               <h2 id="sources-h" className="mb-4 text-2xl">{L.sources}</h2>
-              <ul className="flex flex-col gap-2 text-base">
-                {sources.map((s) => (
-                  <li key={s.name} className="list-inside list-disc">
-                    {s.url ? (
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">
-                        {s.name}<span className="sr-only"> {L.newTab}</span>
-                      </a>
-                    ) : s.name}
-                  </li>
-                ))}
-              </ul>
+              {sources.length === 0 ? (
+                <p className="mb-4 text-base text-muted">{u("sources_empty", l)}</p>
+              ) : (
+                <>
+                  <p dir={dir} className="mb-4 text-base text-muted">{u("sources_intro", l)}</p>
+                  <ul className="flex flex-col gap-3">
+                    {sources.map((s) => (
+                      <li key={s.name} className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-4">
+                        <span className="min-w-0 flex-1 text-base">{s.name}</span>
+                        {s.url ? (
+                          <a
+                            href={s.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${u("sources_open", l)}: ${s.name}`}
+                            className="inline-flex min-h-11 shrink-0 items-center gap-2 text-base underline underline-offset-4 hover:text-primary"
+                          >
+                            <ExternalLink size={18} aria-hidden /> {u("sources_open", l)}
+                          </a>
+                        ) : (
+                          <span className="shrink-0 text-base text-muted">{TBD}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <p className="mt-4">
+                <Link href="/contact" className="inline-flex min-h-11 items-center text-base underline underline-offset-4 hover:text-primary">
+                  {u("sources_suggest", l)}
+                </Link>
+              </p>
             </section>
             <section id="faq" aria-labelledby="faq-h" className="mb-16 scroll-mt-24">
               <h2 id="faq-h" className="mb-4 text-2xl">{L.faq}</h2>

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocLink";
 import CultureImage from "@/components/CultureImage";
+import ShareButtons from "@/components/ShareButtons";
 import culture from "@/data/culture.json";
 import { getLocale } from "@/lib/locale";
+import { siteUrl } from "@/lib/seo";
 import { u } from "@/i18n/ui";
 type Theme = (typeof culture)[number];
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -59,6 +61,12 @@ export default async function ThemePage({ params }: { params: Promise<{ slug: st
             </ul>
           </section>
         )}
+
+        <section aria-labelledby="share-theme" className="mb-12 flex flex-col items-center text-center">
+          <h2 id="share-theme" dir={l === "ar" ? "rtl" : "ltr"} className="mb-3 text-base text-muted">{u("share_title_culture", l)}</h2>
+          <ShareButtons title={x.title} url={`${siteUrl()}/culture/${x.slug}`} />
+        </section>
+
         <Link href="/culture" className="btn-gold">{u("back_culture", l)}</Link>
       </div>
     </article>
