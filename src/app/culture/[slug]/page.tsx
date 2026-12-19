@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "@/components/LocLink";
+import Breadcrumb from "@/components/Breadcrumb";
 import CultureImage from "@/components/CultureImage";
 import ShareButtons from "@/components/ShareButtons";
 import culture from "@/data/culture.json";
 import { getLocale } from "@/lib/locale";
 import { siteUrl } from "@/lib/seo";
 import { u } from "@/i18n/ui";
+import { t } from "@/lib/utils";
 type Theme = (typeof culture)[number];
+const ld = (o: object) => JSON.stringify(o).replace(/</g, "\\u003c");
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const x = culture.find((c) => c.slug === slug);
@@ -19,8 +22,33 @@ export default async function ThemePage({ params }: { params: Promise<{ slug: st
   const x = culture.find((c) => c.slug === slug);
   if (!x) notFound();
   const related = x.related.map((s) => culture.find((c) => c.slug === s)).filter((c): c is Theme => Boolean(c));
+  const base = siteUrl();
+  const pageUrl = `${base}/culture/${x.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: t("nav_home", l), item: `${base}/` },
+          { "@type": "ListItem", position: 2, name: t("nav_culture", l), item: `${base}/culture` },
+          { "@type": "ListItem", position: 3, name: x.title, item: pageUrl },
+        ],
+      },
+      { "@type": "WebPage", "@id": pageUrl, url: pageUrl, name: x.title, description: x.summary, inLanguage: "ar" },
+    ],
+  };
   return (
     <article dir="rtl" lang="ar">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(jsonLd) }} />
+      <div className="mx-auto max-w-[1200px] px-4 pt-6">
+        <Breadcrumb items={[{ label: t("nav_home", l), href: "/" }, { label: t("nav_culture", l), href: "/culture" }, { label: x.title }]} />
+        {l !== "ar" && (
+          <div dir="ltr" className="rounded-xl border border-[#D9951F] bg-[#FAF5EA] p-2 text-center text-sm text-[#2E2418]">
+            {u("content_in_arabic", l)}
+          </div>
+        )}
+      </div>
       <header className="mx-auto grid max-w-[1200px] items-center gap-8 px-4 py-12 md:grid-cols-2">
         <div>
           <p className="tifinagh mb-2 text-[clamp(32px,6vw,56px)] leading-tight text-primary" lang="zgh" aria-hidden>{x.tifinagh}</p>
