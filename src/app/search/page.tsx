@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Search } from "lucide-react";
 import Link from "@/components/LocLink";
 import PlaceCard from "@/components/PlaceCard";
@@ -7,30 +8,32 @@ import CultureImage from "@/components/CultureImage";
 import culture from "@/data/culture.json";
 import { getArticles, getPlaces, type Article, type Place } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
+import { norm } from "@/lib/search-utils";
+import { u } from "@/i18n/ui";
+import { regionLabel } from "@/lib/utils";
 
 type SP = Promise<{ q?: string | string[] }>;
 
 const MAX_QUERY = 80;
-const hasTifinagh = (s: string) => /[\u2D30-\u2D7F]/.test(s);
 const outline =
   "inline-flex min-h-11 items-center justify-center rounded-xl border-2 border-[#D9951F] bg-transparent px-5 py-2 text-base font-semibold transition-colors duration-200 hover:bg-[#D9951F]/15";
 
+// الاسم بالتيفيناغ: نفحص رموز اليونيكود مباشرة بدل regex
+function isTifinagh(s: string): boolean {
+  return Array.from(s).some((ch) => {
+    const c = ch.codePointAt(0) ?? 0;
+    return c >= 0x2d30 && c <= 0x2d7f;
+  });
+}
+
 function readQuery(v: string | string[] | undefined): string {
   const raw = Array.isArray(v) ? v[0] : v;
-  return (raw ?? "").trim().replace(/\s+/g, " ").slice(0, MAX_QUERY);
+  return (raw ?? "").trim().split(" ").filter(Boolean).join(" ").slice(0, MAX_QUERY);
 }
 
-// بدون حساسية لحالة الأحرف، وبدون تشكيل، وتوحيد أشكال الألف (أ إ آ ا) والياء
-function norm(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
-    .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
-    .replace(/\u0649/g, "\u064A");
-}
-
-function matches(fields: string[], tokens: string[]): boolean {
-  const hay = norm(fields.join(" "));
+// الحقل الغائب يُتجاهل، والمطابقة بـ includes فقط
+function matches(fields: (string | null | undefined)[], tokens: string[]): boolean {
+  const hay = norm(fields.map((f) => f ?? "").join(" "));
   return tokens.every((t) => hay.includes(t));
 }
 
@@ -43,7 +46,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   };
 }
 
-function Section({ id, title, count, children }: { id: string; title: string; count: number; children: React.ReactNode }) {
+function Section({ id, title, count, children }: { id: string; title: string; count: number; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="mb-16">
       <h2 id={id} className="mb-4 text-2xl">{title} ({count})</h2>
@@ -63,12 +66,15 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
     searching
       ? getPlaces().then((list) =>
           list.filter((p) =>
-            matches([p.nameAr, hasTifinagh(p.nameTifinagh) ? p.nameTifinagh : "", p.description, p.region], tokens),
+            matches(
+              [p.nameAr, p.name, p.desc, isTifinagh(p.nameTifinagh) ? p.nameTifinagh : "", p.description, p.region, regionLabel(p.region, l)],
+              tokens,
+            ),
           ),
         )
       : Promise.resolve<Place[]>([]),
     searching
-      ? getArticles().then((list) => list.filter((a) => matches([a.title, a.excerpt, a.region], tokens)))
+      ? getArticles().then((list) => list.filter((a) => matches([a.title, a.excerpt, a.region, regionLabel(a.region, l)], tokens)))
       : Promise.resolve<Article[]>([]),
   ]);
   const themes = searching ? culture.filter((x) => matches([x.title, x.tifinagh, x.summary], tokens)) : [];
@@ -85,7 +91,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
         )}
       </p>
 
-      <form method="get" action={action} role="search" className="mb-16 flex flex-wrap items-center gap-3">
+      <form method="get" action={action} role="search" className="mb-3 flex flex-wrap items-center gap-3">
         <label htmlFor="q" className="sr-only">ابحث في الأماكن والمقالات والثقافة</label>
         <div className="relative w-full max-w-[480px]">
           <Search size={20} aria-hidden className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-muted" />
@@ -102,6 +108,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
         <button type="submit" className="btn-gold">بحث</button>
         {searching && <Link href="/search" className={outline}>مسح البحث</Link>}
       </form>
+      <p dir={l === "ar" ? "rtl" : "ltr"} className="mb-16 text-base text-muted">{u("search_hint", l)}</p>
 
       {searching && total === 0 && (
         <div role="status" className="rounded-xl border border-line bg-surface p-8 text-center">
