@@ -11,6 +11,7 @@ import NearbyPlaces from "@/components/NearbyPlaces";
 import PlaceCard from "@/components/PlaceCard";
 import PlaceMapDialog from "@/components/PlaceMapDialog";
 import ShareButtons from "@/components/ShareButtons";
+import TrackView from "@/components/TrackView";
 import { getArticles, getPlace, getPlaces, TBD } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
 import { siteUrl } from "@/lib/seo";
@@ -106,6 +107,8 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(jsonLd) }} />
       <article dir="rtl" lang="ar" className="mx-auto max-w-[1200px] px-4 py-16">
+        {/* تسجيل الزيارة في «آخر ما زرته»: الصورة تُخزَّن كما هي (قبل imgSrc)، والرابط بلا بادئة لغة */}
+        <TrackView item={{ kind: "place", slug: p.slug, title: p.nameAr, image: p.image, href: `/places/${p.slug}` }} />
         <Breadcrumb items={[{ label: t("nav_home", l), href: "/" }, { label: t("nav_places", l), href: "/places" }, { label: p.nameAr }]} />
         {l !== "ar" && (
           <div dir="ltr" className="mb-6 rounded-xl border border-[#D9951F] bg-[#FAF5EA] p-2 text-center text-sm text-[#2E2418]">

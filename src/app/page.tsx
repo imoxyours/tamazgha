@@ -3,6 +3,7 @@ import Subtitle from "@/components/Subtitle";
 import HeroBackground from "@/components/HeroBackground";
 import CultureImage from "@/components/CultureImage";
 import DiscoverRandom from "@/components/DiscoverRandom";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import { getArticles, getPlaces, type Article, type Place } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
 import themes from "@/data/themes.json";
@@ -42,6 +43,8 @@ export default async function Home() {
           />
         </div>
       )}
+
+      <RecentlyViewed />
 
       <div className="mx-auto max-w-[1200px] px-4">
         <section aria-labelledby="themes" className="py-16">

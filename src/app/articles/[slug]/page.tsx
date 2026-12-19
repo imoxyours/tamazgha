@@ -8,6 +8,7 @@ import ImageLightbox from "@/components/ImageLightbox";
 import PlaceCard from "@/components/PlaceCard";
 import ReadingProgress from "@/components/ReadingProgress";
 import ShareButtons from "@/components/ShareButtons";
+import TrackView from "@/components/TrackView";
 import { getArticle, getArticles, getPlaces } from "@/lib/content";
 import { getLocale } from "@/lib/locale";
 import { siteUrl } from "@/lib/seo";
@@ -92,6 +93,8 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(jsonLd) }} />
       <ReadingProgress />
       <article dir="rtl" lang="ar" className="mx-auto max-w-[720px] px-4 pb-16 pt-12">
+        {/* تسجيل الزيارة في «آخر ما زرته»: الصورة تُخزَّن كما هي (قبل imgSrc)، والرابط بلا بادئة لغة */}
+        <TrackView item={{ kind: "article", slug: a.slug, title: a.title, image: image, href: `/articles/${a.slug}` }} />
         <Breadcrumb items={[{ label: t("nav_home", l), href: "/" }, { label: t("articles_title", l), href: "/articles" }, { label: a.title }]} />
         {l !== "ar" && (
           <div dir="ltr" className="mb-6 rounded-xl border border-[#D9951F] bg-[#FAF5EA] p-2 text-center text-sm text-[#2E2418]">
